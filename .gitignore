@@ -19,3 +19,5 @@ app.lock
 *.part
 /INSTALL.bat
 /UPDATE.bat
+
+/RUN.bat

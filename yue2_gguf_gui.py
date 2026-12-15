@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent
 GRIZZLYMAX_URL = "https://getgoingfast.pro/tools/grizzlymax/"
 RUNTIME = ROOT / "runtime"
 CLI = RUNTIME / "audiocpp_cli.exe"
-HF = ROOT / ".venv-3.12" / "Scripts" / "hf.exe"
+HF = Path(sys.executable).with_name("hf.exe")
 MODEL = ROOT / "models" / "YuE2-GGUF"
 OUTPUTS = ROOT / "outputs"
 ABC_EDITOR_ROOT = OUTPUTS / "abc-editor"
@@ -334,7 +334,7 @@ def lora_ready() -> bool:
 def download_model(quant: str) -> str:
     """Fetch only missing or invalid files; never re-download a verified quant."""
     if not HF.is_file():
-        raise FileNotFoundError("The UV Python environment is missing. Run 1-INSTALL-YuE2-GGUF-GGF.bat.")
+        raise FileNotFoundError("The UV Python environment is missing. Run installer.bat.")
     needed = [name for name in required_files(quant) if not valid_file(name)]
     if not needed:
         return f"{quant.upper()} and the F16 audio decoder are verified. Download skipped."
@@ -354,7 +354,7 @@ def download_model(quant: str) -> str:
 def download_lora() -> str:
     """Fetch the pinned BF16 instrumental adapter only when it is missing or invalid."""
     if not HF.is_file():
-        raise FileNotFoundError("The UV Python environment is missing. Run 1-INSTALL-YuE2-GGUF-GGF.bat.")
+        raise FileNotFoundError("The UV Python environment is missing. Run installer.bat.")
     if lora_ready():
         return "Instrumental LoRA is verified. Download skipped."
     LORA_DIR.mkdir(parents=True, exist_ok=True)
@@ -455,7 +455,7 @@ def convert_audio(wav: Path, output_format: str) -> Path:
     try:
         import imageio_ffmpeg
     except ImportError as exc:
-        raise RuntimeError("Audio conversion is not installed. Rerun 1-INSTALL-YuE2-GGUF-GGF.bat.") from exc
+        raise RuntimeError("Audio conversion is not installed. Rerun installer.bat.") from exc
     final = wav.parent / f"ggf-yue2-{wav.parent.name}.{audio_extension(output_format)}"
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     command = [ffmpeg, "-y", "-v", "error", "-i", str(wav)]

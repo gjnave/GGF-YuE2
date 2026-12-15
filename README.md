@@ -1,4 +1,4 @@
-![YuE2 Music Studio — Get Going Fast](assets/yue2.png)
+[![YuE2 Music Studio — Get Going Fast](assets/yue2.png)](https://getgoingfast.pro/tools/yue2/)
 
 # YuE2 Music Studio (Low VRAM)
 
@@ -39,7 +39,7 @@ Use Windows 64-bit with a current NVIDIA driver. Install [Git for Windows](https
 
    Use `--download q4` as well if you want that variant. The optional instrumental LoRA can be downloaded in Settings.
 
-4. Double-click `RUN.bat` from this source checkout, or run `.venv-3.12\Scripts\python.exe app.py`. The separate member installer automates the same setup without requiring Git or a system Python.
+4. Run `.venv-3.12\Scripts\python.exe app.py`. The separate member installer automates the same setup without requiring Git or a system Python.
 
 Allow at least 12 GB of disk space plus song storage. Q8 is the default; Q4 uses less VRAM. Hardware, song length and settings affect speed and memory. There is no arbitrary duration cap in the UI. The native process exits after every song and releases its GPU memory.
 

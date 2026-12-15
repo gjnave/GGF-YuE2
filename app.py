@@ -17,7 +17,7 @@ from server_controls import ServerControls, add_server_controls, ensure_running,
 import update_app
 
 ROOT=Path(__file__).resolve().parent
-VERSION='2026.10.15'
+VERSION='2026.12.15'
 MODES=[('This PC only','local'),('Local network / Wi-Fi','lan'),('Temporary public phone link','public')]
 
 
@@ -98,7 +98,12 @@ def build_demo():
     settings=network.read_settings()
     logo=base64.b64encode((ROOT/'assets'/'ggf-brain-logo.png').read_bytes()).decode()
     with gr.Blocks(title='GGF YuE2 Music Studio') as demo:
-        gr.HTML(f'<header id="hero"><div><span class="eyebrow">GET GOING FAST · LOCAL AI</span><h1>YuE2 Music Studio</h1><p>Your words. Your sound. Your song.</p><nav><a href="https://getgoingfast.pro" target="_blank" rel="noopener">GetGoingFast.pro ↗</a><a href="https://youtube.com/@TheAIHobbyGuy" target="_blank" rel="noopener">The AI Hobby Guy ↗</a></nav></div><img src="data:image/png;base64,{logo}" alt="GGF"></header>')
+        gr.HTML(f"""<header class="ggf3"><div><small>GET GOING FAST · LOCAL AI</small>
+            <h1>YuE2 Music Studio</h1><p>Turn lyrics and chords into songs on this PC.</p>
+            <a href="https://getgoingfast.pro/tools/yue2/" target="_blank" rel="noopener">GetGoingFast.pro ↗</a>
+            <a href="https://youtube.com/@TheAIHobbyGuy" target="_blank" rel="noopener">TheAIHobbyGuy ↗</a></div>
+            <strong>Your Time Is Limited.<br><span>Get Going Fast.</span></strong>
+            <img src="data:image/png;base64,{logo}" alt="Get Going Fast brain logo"></header>""")
         activity=gr.Markdown('Ready to create music.',elem_id='activity')
         key=gr.State('')
         with gr.Tabs(selected='generate') as tabs:
@@ -222,6 +227,7 @@ def build_demo():
 
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument('--port',type=int,default=7871)
     parser.add_argument('--public',action='store_true',help='Temporary development override; settings are unchanged.')
     parser.add_argument('--no-browser',action='store_true')
     args=parser.parse_args()
@@ -240,7 +246,7 @@ def main():
     settings=network.read_settings()
     mode='public' if args.public else settings['mode']
     auth=(lambda u,p:network.verify_login(u,p,settings)) if settings['digest'] else None
-    local,remote,_,_=network.launch_access_servers(build_demo,mode=mode,preferred_port=7871,auth=auth,
+    local,remote,_,_=network.launch_access_servers(build_demo,mode=mode,preferred_port=args.port,auth=auth,
         inbrowser=not args.no_browser,show_error=True,theme=theme(),css=(ROOT/'ui.css').read_text(),
         allowed_paths=[str(ROOT/'outputs'),str(workspace.WORK)])
     register_servers(local,remote)
